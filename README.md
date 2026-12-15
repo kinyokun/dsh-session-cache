@@ -100,7 +100,7 @@ Service Worker 拦不到。真正的成本是「会话作用域被回收后重�
 
 | 项目 | 说明 |
 | --- | --- |
-| 验证版本 | `@deepseek-ai/dsh 0.2.2-rc.5`（客户端模块系统 `dsh-client-modules`，2026-11-20 真实 `dsh web` 验证） |
+| 验证版本 | `@deepseek-ai/dsh 0.2.2-rc.5`（2026-11-20）与 `0.3.0-rc.2`（2026-12-15），客户端模块系统 `dsh-client-modules`，真实 `dsh web` 验证 |
 | 使用的客户端 API | `sessions.retain(target, { source })` + 引用上的 `release()`；`sessions` 服务 |
 | 失效表现 | 客户端 API 变化时插件要么不生效（`sessions` 不存在直接返回），要么在控制台留下 warning，不会阻塞页面 |
 | 打包格式 | 手写 `window.__ModuleLoader__.load` 客户端 bundle，无构建步骤 |
@@ -109,6 +109,10 @@ Service Worker 拦不到。真正的成本是「会话作用域被回收后重�
 `__DSH_SESSION_CACHE_STATS__()` 的 `kept` 从 1 涨到 5 后按 LRU 轮换；`CONFIGURE({ max: 2 })`
 立即淘汰到 2 个；`CONFIGURE({ idleMs: 1000 })` 后 2.5 秒全部释放；配置写入
 `localStorage["dsh.session-cache"]`，刷新后仍生效。
+
+2026-12-15 复验（0.3.0-rc.2，隔离的 `DSH_HOME` + 临时 profile，3081 端口，3 个合成会话）：
+依次打开会话后 `kept` 从 1 增至 2、3；`__DSH_SESSION_CACHE_CONFIGURE__({ max: 2 })`
+立即淘汰到 2 个并写入 `localStorage["dsh.session-cache"]`；页面无 console error / pageerror。
 
 ## 测试
 
