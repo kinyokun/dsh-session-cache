@@ -100,7 +100,7 @@ Service Worker 拦不到。真正的成本是「会话作用域被回收后重�
 
 | 项目 | 说明 |
 | --- | --- |
-| 验证版本 | `@deepseek-ai/dsh 0.2.2-rc.5`（2026-11-20）与 `0.3.0-rc.2`（2026-12-15），客户端模块系统 `dsh-client-modules`，真实 `dsh web` 验证 |
+| 验证版本 | `@deepseek-ai/dsh 0.2.2-rc.5`（2026-11-20）、`0.3.0-rc.2`（2026-12-15）与 `0.3.0-rc.3`（2026-12-17），客户端模块系统 `dsh-client-modules`，真实 `dsh web` 验证 |
 | 使用的客户端 API | `sessions.retain(target, { source })` + 引用上的 `release()`；`sessions` 服务 |
 | 失效表现 | 客户端 API 变化时插件要么不生效（`sessions` 不存在直接返回），要么在控制台留下 warning，不会阻塞页面 |
 | 打包格式 | 手写 `window.__ModuleLoader__.load` 客户端 bundle，无构建步骤 |
@@ -113,6 +113,10 @@ Service Worker 拦不到。真正的成本是「会话作用域被回收后重�
 2026-12-15 复验（0.3.0-rc.2，隔离的 `DSH_HOME` + 临时 profile，3081 端口，3 个合成会话）：
 依次打开会话后 `kept` 从 1 增至 2、3；`__DSH_SESSION_CACHE_CONFIGURE__({ max: 2 })`
 立即淘汰到 2 个并写入 `localStorage["dsh.session-cache"]`；页面无 console error / pageerror。
+
+2026-12-17 复验（0.3.0-rc.3，同样隔离 `DSH_HOME` + 临时 profile，3081 端口，3 个导入的合成会话）：
+初始默认新建会话 `kept` 为 1；依次打开 3 个合成会话后增至 2、3、4。`__DSH_SESSION_CACHE_CONFIGURE__({ max: 2 })`
+立即淘汰到 2 个并写入 `localStorage["dsh.session-cache"]`，刷新后 `max` 仍为 2；页面无 console error / pageerror。
 
 ## 测试
 
